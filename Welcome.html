@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINVERSE - Mission Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('assets/WelcomePage.png');
+      background-color: #0a0015; /* deep cosmic fallback */
+      color: #e0e0e0;
+      font-family: 'Orbitron', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- TOP NAV LINKS --- */
+    .top-links {
+      display: flex;
+      justify-content: center;
+      gap: 250px;
+      padding: 27px;
+      font: 'Press Start 2P', cursive;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .top-links a {
+      text-decoration: none;
+      color: #f301b5;
+      text-shadow: 0 0 10px #f301b5, 0 0 20px #d901b2;
+      transition: color 0.3s;
+    }
+    .top-links a:hover {
+      color: #ff10ff;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 50px;
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 60px;
+      color: transparent;
+      -webkit-text-stroke: 2px #f301b5;
+      text-shadow:
+        0 0 15px #f301b5,
+        0 0 35px #d901b2,
+        0 0 70px #ae0281;
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #ddd;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    /* --- ROUND PIXEL BORDER BUTTON --- */
+    .launch-btn {
+      font-family: 'Press Start 2P', cursive;
+      background-color: transparent;
+      color: #f301b5;
+      border: 4px solid #f301b5;
+      border-radius: 12px;
+      /*margin-top: 10px;*/
+      margin-bottom: 10px;
+      padding: 20px 40px;
+      font-size: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow:
+        6px 6px 0px #b81890,
+        0 0 20px #ff10ff,
+        0 0 40px #ff10ff;
+      transition: transform 0.1s, background 0.3s;
+    }
+
+    .launch-btn:hover { 
+      color: #f301b5;
+      background-color: transparent;
+      box-shadow:
+        0 0 20px #f908f9,
+        0 0 40px #ff10ff,
+        0 0 60px #bf0290;
+    }
+
+    .launch-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0px #b3007d;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <div class="top-links">
+    <a href="login.html">Log in</a>
+    <a href="AboutUs.html">About Us</a>
+    <a href="signup.html">Sign Up</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <h1>WELCOME TO FINVERSE</h1>
+    <br>
+    <br>
+    <button class="launch-btn" onclick="window.location.href='explore.html'">Explore Missions</button>
+  </div>
+</body>
+</html>
