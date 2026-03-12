@@ -16,7 +16,7 @@ height:100vh;
 
 font-family:'Press Start 2P', cursive;
 
-background-image:url("../../assets/Crash/Crash_CS.png");
+background-image:url("../../assets/Crash/Crash_Fintech.png");
 background-size:100% 100%;
 background-position:center;
 background-repeat:no-repeat;
@@ -42,13 +42,15 @@ margin-right:150px;
 width:550px;
 padding:52px;
 
+/* subtle glass background */
+
 background:linear-gradient(
 180deg,
 rgba(25,15,50,0.30),
 rgba(10,5,25,0.40)
 );
 
-border:2px solid #10b981;
+border:2px solid /*#c084fc*/#0077ff;
 
 background:linear-gradient(
 180deg,
@@ -56,18 +58,20 @@ rgba(25,10,45,0.55),
 rgba(10,5,25,0.55)
 );
 
+/*border:2px solid /*#c084fc*/;
+
 border-radius:14px;
 
 backdrop-filter:blur(10px);
 
-/* purple + pink + emerald glow */
+/*purple + pink + subtle neon blue glow*/ 
 
 box-shadow:
 0 0 18px rgba(192,132,252,0.7),
 0 0 35px rgba(255,122,223,0.35),
-0 0 25px rgba(16,185,129,0.35),
+0 0 25px rgba(80,200,255,0.25),
 inset 0 0 18px rgba(192,132,252,0.15),
-inset 0 0 10px rgba(16,185,129,0.25);
+inset 0 0 10px rgba(80,200,255,0.15);
 
 transition:0.3s;
 
@@ -78,7 +82,14 @@ transition:0.3s;
 
 .mission-panel:hover{
 
-border:2px solid #10b981;
+/*box-shadow:
+0 0 25px rgba(192,132,252,0.9),
+0 0 60px rgba(255,122,223,0.5),
+0 0 40px rgba(80,200,255,0.35),
+inset 0 0 25px rgba(192,132,252,0.25),
+inset 0 0 15px rgba(80,200,255,0.2);*/
+
+border:2px solid /*#c084fc*/#0077ff;
 
 background:linear-gradient(
 180deg,
@@ -102,17 +113,16 @@ text-align:center;
 
 color:transparent;
 
--webkit-text-stroke:2px #10b981;
+-webkit-text-stroke:2px #0077ff;
 
 text-shadow:
-0 0 30px #10b981,
-0 0 55px #34d399,
+0 0 30px #0077ff,
+0 0 55px #0077ff,
 0 0 70px #7c3aed,
 0 0 90px rgba(124,58,237,0.9),
 0 0 40px #ff7adf;
 
 }
-
 
 /* DIVIDER */
 
@@ -137,7 +147,6 @@ box-shadow:
 
 
 /* STORY */
-
 .story{
 
 font-size:10px;
@@ -148,12 +157,12 @@ text-align:left;
 
 margin-bottom:38px;
 
-color:#10b981;
+color:#0077ff;
 
+/* remove background so it matches the panel */
 background:none;
 
 }
-
 
 /* BUTTON AREA */
 
@@ -173,7 +182,7 @@ flex-wrap:wrap;
 
 padding:14px 24px;
 
-border:2px solid #10b981;
+border:2px solid /*#c084fc*/#0077ff;
 
 background:linear-gradient(
 180deg,
@@ -190,8 +199,8 @@ text-decoration:none;
 border-radius:8px;
 
 box-shadow:
-0 0 10px #10b981,
-inset 0 0 8px rgba(16,185,129,0.35);
+0 0 10px #c084fc,
+inset 0 0 8px rgba(255,122,223,0.25);
 
 transition:all 0.25s ease;
 
@@ -205,10 +214,10 @@ transition:all 0.25s ease;
 transform:translateY(-3px) scale(1.06);
 
 box-shadow:
-0 0 20px #10b981,
-0 0 40px #34d399,
-0 0 30px rgba(16,185,129,0.45),
-inset 0 0 12px rgba(16,185,129,0.45);
+0 0 20px #c084fc,
+0 0 40px #ff7adf,
+0 0 30px rgba(80,200,255,0.4),
+inset 0 0 12px rgba(255,122,223,0.35);
 
 }
 
@@ -225,7 +234,7 @@ inset 0 0 12px rgba(16,185,129,0.45);
 
 <div class="story">
 
-Your spacecraft has crash-landed on the <b>Cibil Score Planet</b>.<br><br>
+Your spacecraft has crash-landed on the <b>FinTech Planet</b>.<br><br>
 
 The systems are damaged and the only way to return to the <b>Space Station</b> is to restore the ship's financial AI.<br><br>
 
