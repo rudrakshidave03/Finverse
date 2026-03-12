@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FINVERSE Team</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+
+body{
+margin:0;
+min-height:100vh;
+
+background:url("assets/perfect .png") no-repeat center center fixed;
+background-size:100% 100%;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+font-family:'Orbitron', sans-serif;
+
+padding-top:60px;
+
+color:white;
+
+overflow:hidden;
+}
+
+
+/* STAR BACKGROUND */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background-image:radial-gradient(white 1px, transparent 1px);
+background-size:50px 50px;
+opacity:0.15;
+animation:stars 60s linear infinite;
+z-index:-1;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-1000px);}
+}
+
+/* BACK TO HOME BUTTON */
+
+.back-btn{
+position:fixed;
+
+top:20px;
+left:20px;
+
+padding:10px 16px;
+
+font-family:'Press Start 2P', cursive;
+font-size:10px;
+
+color:#ff9bd8;
+text-decoration:none;
+
+border:2px solid #ff2ea6;
+border-radius:10px;
+
+background:rgba(20,10,40,0.6);
+
+box-shadow:
+0 0 10px #ff2ea6,
+inset 0 0 5px rgba(255,46,166,0.4);
+
+transition:0.3s;
+
+z-index:1000;
+}
+
+.back-btn:hover{
+color:white;
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 20px #ff2ea6,
+0 0 40px #ff4dc4,
+inset 0 0 10px rgba(255,46,166,0.6);
+}
+
+/* TITLE */
+
+h1{
+
+font-family:'Press Start 2P', cursive;
+
+font-size:35px;
+
+margin-bottom:15px;
+
+color:transparent;
+
+/* thinner outline */
+-webkit-text-stroke:1px #ff2ea6;
+
+/* softer glow */
+text-shadow:
+0 0 10px #ff2ea6,
+0 0 20px #ff4dc4,
+0 0 40px #ff2ea6;
+
+animation:glow 2s infinite alternate;
+
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 20px #ff2ea6,0 0 40px #ff4dc4;
+}
+to{
+text-shadow:0 0 40px #ff2ea6,0 0 80px #ff4dc4,0 0 120px #ff2ea6;
+}
+}
+
+
+/* DESCRIPTION */
+
+.description{
+
+max-width:650px;
+
+text-align:center;
+
+font-size:14px;
+
+line-height:1.7;
+
+color:#ffd6f5;
+
+margin-bottom:30px;
+
+text-shadow:0 0 10px #ff2ea6;
+
+}
+
+/* TEAM ROW */
+
+.row{
+
+display:flex;
+
+gap:30px;
+
+justify-content:center;
+
+margin-bottom:20px;
+
+flex-wrap:wrap;
+
+}
+
+
+/* MEMBER CARD */
+
+.member{
+
+width:230px;
+
+padding:22px;
+
+border-radius:18px;
+
+border:2px solid rgba(255,46,166,0.7);
+
+text-align:center;
+
+background:rgba(20,10,40,0.45);
+
+backdrop-filter:blur(10px);
+
+box-shadow:
+0 0 20px rgba(255,46,166,0.6),
+inset 0 0 10px rgba(255,46,166,0.3);
+
+transition:0.35s;
+
+animation:float 4s ease-in-out infinite;
+
+}
+
+
+/* FLOATING ANIMATION */
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-6px);}
+100%{transform:translateY(0px);}
+}
+
+
+/* NAME */
+
+.member h3{
+
+font-family:'Press Start 2P', cursive;
+
+font-size:13px;
+
+color:#ff9bd8;
+
+margin-bottom:10px;
+
+text-shadow:
+0 0 10px #ff2ea6,
+0 0 20px #ff2ea6;
+
+}
+
+
+/* ROLE */
+
+.role{
+
+font-size:12px;
+
+color:#ffd6f5;
+
+margin-bottom:8px;
+
+text-shadow:0 0 8px #ff2ea6;
+
+}
+
+
+/* DESCRIPTION INSIDE CARD */
+
+.member-desc{
+
+font-size:11px;
+
+line-height:1.6;
+
+color:#eecbff;
+
+}
+
+
+/* HOVER */
+
+.member:hover{
+
+transform:translateY(-10px) scale(1.06);
+
+box-shadow:
+0 0 30px #ff2ea6,
+0 0 70px #ff4dc4,
+inset 0 0 20px rgba(255,46,166,0.5);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="Welcome.html" class="back-btn">Back to HOME</a>
+<br>
+<h1>THE FINVERSE TEAM</h1>
+
+<p class="description">
+We’re Team Alpha — the minds behind Finverse on a mission
+to make learning finance not just easy, but irresistibly fun.
+</p>
+
+<!-- TOP MEMBERS -->
+
+<div class="row">
+
+<div class="member">
+<h3>Khushi Modi</h3>
+<p class="role">UI Designer</p>
+<p class="member-desc">Designed the futuristic interface and visual style of Finverse.</p>
+</div>
+
+<div class="member">
+<h3>Rudrakshi Dave</h3>
+<p class="role">Developer</p>
+<p class="member-desc">Built the core structure and functionality of the Finverse platform.</p>
+</div>
+
+<div class="member">
+<h3>Suhani Sharma</h3>
+<p class="role">Content Strategist</p>
+<p class="member-desc">Created engaging financial learning content for the game missions.</p>
+</div>
+
+</div>
+
+<!-- BOTTOM MEMBERS -->
+
+<div class="row">
+
+<div class="member">
+<h3>Naman Koshti</h3>
+<p class="role">Game Logic</p>
+<p class="member-desc">Developed the level mechanics and interactive elements.</p>
+</div>
+
+<div class="member">
+<h3>Honey Thakkar</h3>
+<p class="role">Research</p>
+<p class="member-desc">Researched finance topics and helped structure the learning system.</p>
+</div>
+
+</div>
+
+</body>
+</html>

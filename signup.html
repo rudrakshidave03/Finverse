@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <!-- Pixel fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("assets/perfect\ .png") no-repeat center center fixed;
+      background-size: 100% 100%;
+      font-family: 'Press Start 2P', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #d8b4ff;
+    }
+
+    .signup-container {
+      text-align: center;
+      margin-top: -85px;
+    }
+
+    .signup-container h1 {
+      margin-bottom: 25px;
+      font-size: 22px;
+      color: #f301b5;
+      text-shadow: 0 0 8px #b81890;
+    }
+
+    .input-field {
+      display: block;
+      width: 86%;
+      margin: 15px auto;
+      padding: 12px;
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      border: 2px solid hotpink;
+      border-radius: 12px;
+      background: transparent;
+      color: #ff66cc;
+      text-align: left;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #ff66cc;
+      box-shadow: 0 0 15px #ff66cc;
+    }
+
+    .password-wrapper {
+      position: relative;
+      width: 325px;
+      margin: 15px auto;
+    }
+
+    .password-input {
+      width: 93%;
+      padding: 12px;
+      padding-right: 10px;
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      border: 2px solid hotpink;
+      border-radius: 12px;
+      background: transparent;
+      color: #ff66cc;
+      text-align: left;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .password-input:focus {
+      outline: none;
+      border-color: #ff66cc;
+      box-shadow: 0 0 15px #ff66cc;
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: hotpink;
+      text-shadow: 0 0 8px #ff10ff;
+    }
+
+    .signup-btn {
+      display: block;
+      width: 320px;
+      margin: 20px auto;
+      font-family: 'Press Start 2P', cursive;
+      background-color: transparent;
+      color: #f301b5;
+      border: 4px solid #f301b5;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow:
+        6px 6px 0px #b81890,
+        0 0 20px #ff10ff,
+        0 0 40px #ff10ff;
+      transition: transform 0.1s, background 0.3s;
+    }
+
+    .signup-btn:hover {
+      background-color: transparent;
+      box-shadow:
+        0 0 20px #f908f9,
+        0 0 40px #ff10ff,
+        0 0 60px #bf0290;
+    }
+
+    .signup-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0px #b3007d;
+    }
+
+    /* Warning message */
+    .warning {
+      color: #ff66cc;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      margin-top: 10px;
+      text-shadow: 0 0 6px #ff66cc;
+    }
+
+    /* === SIGNUP LINK === */
+    .login-container p {
+      margin-top: 15px;
+      font-size: 15px;
+      font-family: 'VT323', monospace;
+      color: #d8b4ff;
+    }
+
+    .login-container p a {
+      color: #ff66cc;
+      text-decoration: none;
+      text-shadow: 0 0 6px #ff66cc;
+    }
+
+    .login-container p a:hover {
+      color: #d8b4ff;
+      text-shadow: 0 0 6px #d8b4ff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h1>FINVERSE SIGN UP</h1>
+
+    <form onsubmit="return validatePasswords()">
+      <input type="text" placeholder="Username" required class="input-field">
+      <input type="email" placeholder="Email" required class="input-field">
+
+      <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Password" required class="password-input">
+        <span class="toggle-eye" onclick="togglePassword()">👁</span>
+      </div>
+
+      <div class="password-wrapper">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required class="password-input">
+        <span class="toggle-eye" onclick="toggleConfirmPassword()">👁</span>
+      </div>
+
+      <div id="warning" class="warning" style="display:none;">
+        ⚠️ Passwords do not match!
+      </div>
+
+      <div class="login-container">
+     <p>Wanna go back to login?<a href="login.html"> Click Here</a></p>
+
+
+      <button type="submit" class="signup-btn">SIGN UP</button>
+  </form>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordField = document.getElementById('password');
+      passwordField.type = passwordField.type === "password" ? "text" : "password";
+    }
+
+    function toggleConfirmPassword() {
+      const confirmField = document.getElementById('confirmPassword');
+      confirmField.type = confirmField.type === "password" ? "text" : "password";
+    }
+
+    function validatePasswords() {
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const warning = document.getElementById('warning');
+
+      if (password !== confirmPassword) {
+        warning.style.display = "block";
+        return false; // prevent form submission
+      } else {
+        warning.style.display = "none";
+        return true; // allow submission
+      }
+    }
+  </script>
+
+</body>
+</html>
