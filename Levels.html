@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FINVERSE - Levels</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  height: 100vh;
+  background: url("../../assets/GBC2.png") no-repeat center center fixed;
+  background-size: 100% 100%;
+  background-color: #0a0015;
+
+  color: #ff66e6;
+  font-family: 'Orbitron', sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 30px;
+  color: transparent;
+  margin-bottom: 60px;
+
+  -webkit-text-stroke: 2px #ff66e6;
+
+  text-shadow:
+    0 0 15px #ff66e6,
+    0 0 35px #ff99f0,
+    0 0 70px #ff33cc;
+}
+
+.levels-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 20%;
+  max-width: 400px;
+}
+
+.level-btn {
+  font-family: 'Press Start 2P', cursive;
+
+  background-color: transparent;
+  color: #ff66e6;
+
+  border: 4px solid #ff66e6;
+  border-radius: 11px;
+
+  padding: 10px;
+  font-size: 13px;
+
+  cursor: pointer;
+  text-transform: uppercase;
+
+  box-shadow:
+    6px 6px 0px #ff33cc,
+    0 0 20px #ff66e6,
+    0 0 40px #ff99f0;
+
+  transition: transform 0.1s, box-shadow 0.3s;
+}
+
+.level-btn:hover {
+  box-shadow:
+    0 0 20px #ff99f0,
+    0 0 40px #ff66e6,
+    0 0 60px #ff33cc;
+}
+
+.level-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px #cc0099;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Select Your Level</h1>
+
+<div class="levels-container">
+  <button class="level-btn">Beginner</button>
+  <button class="level-btn">Intermediate</button>
+  <button class="level-btn">Advanced</button>
+  <button class="level-btn">Expert</button>
+  <button class="level-btn">Master</button>
+</div>
+
+</body>
+</html>
