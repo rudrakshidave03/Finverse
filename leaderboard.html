@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FINVERSE Leaderboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+
+body{
+margin:0;
+min-height:100vh;
+
+background:linear-gradient(180deg,#070014,#120026,#1a0033);
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+font-family:'Orbitron', sans-serif;
+
+padding-top:70px;
+
+color:white;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+
+background-image:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(#ff9bd8 1px, transparent 1px);
+
+background-size:60px 60px,120px 120px;
+
+opacity:0.2;
+
+animation:stars 120s linear infinite;
+
+z-index:-1;
+}
+
+@keyframes stars{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-2000px);
+}
+}
+
+/* STAR EFFECT */
+
+/*body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background-image:radial-gradient(white 1px, transparent 1px);
+background-size:60px 60px;
+opacity:0.15;
+animation:stars 80s linear infinite;
+z-index:-1;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-1200px);}
+}*/
+
+
+/* TITLE */
+
+h1{
+
+font-family:'Press Start 2P', cursive;
+
+font-size:32px;
+
+color:transparent;
+
+-webkit-text-stroke:1px #ff2ea6;
+
+text-shadow:
+0 0 10px #ff2ea6,
+0 0 25px #ff4dc4;
+
+margin-bottom:10px;
+
+}
+
+
+/* DIVIDER */
+
+.divider{
+
+width:280px;
+height:2px;
+
+background:linear-gradient(to right,transparent,#ff2ea6,transparent);
+
+box-shadow:0 0 10px #ff2ea6;
+
+margin-bottom:40px;
+
+}
+
+
+/* LEADERBOARD CONTAINER */
+
+.leaderboard{
+
+width:760px;
+
+background:rgba(20,10,40,0.45);
+
+backdrop-filter:blur(10px);
+
+border-radius:20px;
+
+border:2px solid #ff2ea6;
+
+box-shadow:
+0 0 25px #ff2ea6,
+inset 0 0 15px rgba(255,46,166,0.4);
+
+padding:30px;
+
+}
+
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+text-align:center;
+}
+
+
+/* HEADERS */
+
+th{
+
+font-family:'Press Start 2P', cursive;
+
+font-size:11px;
+
+color:#ff9bd8;
+
+padding:16px;
+
+border-bottom:2px solid #ff2ea6;
+
+text-shadow:0 0 10px #ff2ea6;
+
+}
+
+
+/* ROWS */
+
+td{
+
+padding:14px;
+
+font-size:14px;
+
+color:#ffd6f5;
+
+border-bottom:1px solid rgba(255,46,166,0.25);
+
+}
+
+
+/* HOVER */
+
+tr:hover{
+
+background:rgba(255,46,166,0.15);
+
+box-shadow:0 0 10px #ff2ea6;
+
+transition:0.3s;
+
+}
+
+
+/* MEDAL COLORS */
+
+.rank1{
+color:#ffd700;
+text-shadow:0 0 10px gold;
+}
+
+.rank2{
+color:#c0c0c0;
+text-shadow:0 0 10px silver;
+}
+
+.rank3{
+color:#cd7f32;
+text-shadow:0 0 10px #cd7f32;
+}
+
+
+/* SCORE BAR */
+
+.bar{
+
+width:100%;
+height:6px;
+
+background:rgba(255,255,255,0.1);
+
+border-radius:10px;
+
+margin-top:5px;
+
+overflow:hidden;
+
+}
+
+.fill{
+
+height:100%;
+
+background:linear-gradient(90deg,#ff2ea6,#ff8bdc);
+
+box-shadow:0 0 10px #ff2ea6;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>FINTECH LEADERBOARD</h1>
+
+<div class="divider"></div>
+
+<div class="leaderboard">
+
+<table>
+
+<tr>
+<th>RANK</th>
+<th>PLAYER</th>
+<th>LEVEL</th>
+<th>SCORE</th>
+</tr>
+
+<tr>
+<td class="rank1">🥇 1</td>
+<td>Rudrakshi</td>
+<td>5</td>
+<td>
+9800
+<div class="bar"><div class="fill" style="width:98%"></div></div>
+</td>
+</tr>
+
+<tr>
+<td class="rank2">🥈 2</td>
+<td>Khushi</td>
+<td>5</td>
+<td>
+9200
+<div class="bar"><div class="fill" style="width:92%"></div></div>
+</td>
+</tr>
+
+<tr>
+<td class="rank3">🥉 3</td>
+<td>Honey</td>
+<td>4</td>
+<td>
+8800
+<div class="bar"><div class="fill" style="width:88%"></div></div>
+</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Naman</td>
+<td>3</td>
+<td>
+8400
+<div class="bar"><div class="fill" style="width:84%"></div></div>
+</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Suhani</td>
+<td>2</td>
+<td>
+8000
+<div class="bar"><div class="fill" style="width:80%"></div></div>
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Himanshu</td>
+<td>1</td>
+<td>
+7900
+<div class="bar"><div class="fill" style="width:79%"></div></div>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>

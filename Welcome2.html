@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINVERSE - Mission Control</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('assets/WelcomePage.png');
+      background-color: #0a0015;
+      color: #e0e0e0;
+      font-family: 'Orbitron', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP TEXT */
+    .top-links {
+      display: flex;
+      justify-content: center;
+      gap: 250px;
+      padding: 27px;
+      font: 'Press Start 2P', cursive;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .top-links a {
+      text-decoration: none;
+      color: #f301b5;
+      text-shadow: 0 0 10px #f301b5, 0 0 20px #d901b2;
+      transition: color 0.3s;
+    }
+    .top-links a:hover {
+      color: #ff10ff;
+    }
+    .welcome-text {
+      color: #f301b5;
+      text-shadow: 0 0 10px #f301b5, 0 0 20px #d901b2;
+    }
+
+    /* HERO */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 50px;
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 60px;
+      color: transparent;
+      -webkit-text-stroke: 2px #f301b5;
+      text-shadow:
+        0 0 15px #f301b5,
+        0 0 35px #d901b2,
+        0 0 70px #ae0281;
+      letter-spacing: 5px;
+      margin-bottom: 25px;
+    }
+
+    .launch-btn {
+      font-family: 'Press Start 2P', cursive;
+      background-color: transparent;
+      color: #f301b5;
+      border: 4px solid #f301b5;
+      border-radius: 12px;
+      margin-bottom: 100px;
+      padding: 20px 40px;
+      font-size: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow:
+        6px 6px 0px #b81890,
+        0 0 20px #ff10ff,
+        0 0 40px #ff10ff;
+      transition: transform 0.1s;
+    }
+
+    .launch-btn:hover {
+      box-shadow:
+        0 0 20px #f908f9,
+        0 0 40px #ff10ff,
+        0 0 60px #bf0290;
+    }
+
+    .launch-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0px #b3007d;
+    }
+
+    /* 🔘 LOGOUT BUTTON */
+    .logout-btn {
+      position: fixed;
+      bottom: 110px;
+      right: 60px;
+
+      font-family: 'Press Start 2P', cursive;
+      background-color: transparent;
+      color: #f301b5;
+      border: 3px solid #f301b5;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+
+      box-shadow:
+        4px 4px 0px #b81890,
+        0 0 15px #ff10ff;
+
+      transition: transform 0.1s, box-shadow 0.3s;
+    }
+
+    .logout-btn:hover {
+      box-shadow:
+        0 0 20px #ff10ff,
+        0 0 40px #ff10ff;
+    }
+
+    .logout-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #b3007d;
+    }
+
+    /* 🔥 BLINKING CURSOR */
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP TEXT -->
+  <div class="top-links">
+    <div class="welcome-text" id="welcomeText"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>WELCOME TO FINVERSE</h1>
+    <br><br>
+    <button class="launch-btn" onclick="window.location.href='explore.html'">
+      Explore Missions
+    </button>
+  </div>
+
+  <!-- LOGOUT BUTTON -->
+  <button class="logout-btn" onclick="logout()">Log Out</button>
+
+  <script>
+    const username = localStorage.getItem("currentUser") || "Explorer";
+
+    const prefix = "Namaste ";
+    const target = document.getElementById("welcomeText");
+
+    let i = 0;
+    let j = 0;
+
+    // Create blinking cursor
+    const cursor = document.createElement("span");
+    /*cursor.textContent = "|";*/
+    cursor.style.marginLeft = "5px";
+    cursor.style.animation = "blink 1s infinite";
+
+    target.appendChild(cursor);
+
+    function typePrefix() {
+      if (i < prefix.length) {
+        target.insertBefore(document.createTextNode(prefix.charAt(i)), cursor);
+        i++;
+        setTimeout(typePrefix, 40);
+      } else {
+        typeUsername();
+      }
+    }
+
+    function typeUsername() {
+      if (j < username.length) {
+        const span = document.createElement("span");
+        span.textContent = username.charAt(j);
+        /*span.style.color = "#ff10ff";
+        span.style.textShadow = "0 0 10px #ff10ff, 0 0 20px #ff10ff";*/
+
+        target.insertBefore(span, cursor);
+        j++;
+        setTimeout(typeUsername, 80);
+      }
+    }
+
+    typePrefix();
+
+    function logout() {
+      localStorage.removeItem("currentUser");
+      localStorage.removeItem("isAdmin");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

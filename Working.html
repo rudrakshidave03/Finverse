@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finverse Profile</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+<header class="admin-header">
+  <a class="back-btn" href="Welcome.html">Back to Home</a>
+  <h1>FINVERSE PROFILE</h1>
+  <p>Your missions, levels, and progress</p>
+</header>
+
+<main class="admin-layout">
+
+  <!-- PROFILE PANEL -->
+  <section class="panel profile-panel">
+    <h2>Profile</h2>
+    <div class="field" style="text-align:center;">
+      <!-- Profile Picture -->
+      <img src="assets/profile.png" alt="Profile Picture" style="width:120px;height:120px;border-radius:50%;border:2px solid #f301b5;box-shadow:0 0 12px #f301b5;">
+      <p style="margin-top:12px;color:#ffd6f4;font-size:13px;">Rudrakshi</p>
+    </div>
+  </section>
+
+  <!-- MISSION PROGRESS PANEL -->
+  <section class="panel mission-panel">
+    <h2>Missions Progress</h2>
+    <div class="stats-grid">
+      <div class="stat-card"><span>Personal Finance</span><strong>75%</strong></div>
+      <div class="stat-card"><span>Investment</span><strong>50%</strong></div>
+      <div class="stat-card"><span>Taxation</span><strong>30%</strong></div>
+      <div class="stat-card"><span>Fintech</span><strong>60%</strong></div>
+      <div class="stat-card"><span>Cibil Score</span><strong>90%</strong></div>
+    </div>
+  </section>
+
+  <!-- LEVEL PROGRESS PANEL -->
+  <section class="panel level-panel">
+    <h2>Levels Progress</h2>
+    <div class="stats-grid">
+      <div class="stat-card"><span>Foundation</span><strong>100%</strong></div>
+      <div class="stat-card"><span>Growth</span><strong>65%</strong></div>
+      <div class="stat-card"><span>Dominance</span><strong>40%</strong></div>
+      <div class="stat-card"><span>Legacy</span><strong>10%</strong></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="js/profile.js"></script>
+</body>
+</html>

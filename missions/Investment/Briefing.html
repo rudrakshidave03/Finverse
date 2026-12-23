@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FINVERSE Mission</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+
+font-family:'Press Start 2P', cursive;
+
+background-image:url("../../assets/Crash/Crash_Investment.png");
+background-size:100% 100%;
+background-position:center;
+background-repeat:no-repeat;
+background-color:#050b1a;
+
+display:flex;
+align-items:center;
+justify-content:flex-end;
+
+padding-right:120px;
+
+color:#d8e9ff;
+}
+
+
+/* PANEL */
+
+.mission-panel{
+
+margin-top:-140px;
+margin-right:150px;
+
+width:550px;
+padding:52px;
+
+background:linear-gradient(
+180deg,
+rgba(25,15,50,0.30),
+rgba(10,5,25,0.40)
+);
+
+border:2px solid #ff1493;
+
+background:linear-gradient(
+180deg,
+rgba(25,10,45,0.55),
+rgba(10,5,25,0.55)
+);
+
+border-radius:14px;
+
+backdrop-filter:blur(10px);
+
+/* purple + dark neon pink glow */
+
+box-shadow:
+0 0 18px rgba(192,132,252,0.7),
+0 0 35px rgba(255,122,223,0.45),
+0 0 25px rgba(255,20,147,0.55),
+inset 0 0 18px rgba(192,132,252,0.15),
+inset 0 0 12px rgba(255,20,147,0.45);
+
+transition:0.3s;
+
+}
+
+
+/* PANEL HOVER */
+
+.mission-panel:hover{
+
+border:2px solid #ff1493;
+
+background:linear-gradient(
+180deg,
+rgba(25,10,45,0.55),
+rgba(10,5,25,0.55)
+);
+
+}
+
+
+/* TITLE */
+
+h1{
+
+font-size:30px;
+
+margin:0;
+margin-bottom:20px;
+
+text-align:center;
+
+color:transparent;
+
+-webkit-text-stroke:2px #ff1493;
+
+text-shadow:
+0 0 30px #ff1493,
+0 0 60px #ff4db8,
+0 0 70px #7c3aed,
+0 0 90px rgba(124,58,237,0.9),
+0 0 45px #ff7adf;
+
+}
+
+
+/* DIVIDER */
+
+.divider{
+
+height:2px;
+
+background:linear-gradient(
+to right,
+transparent,
+#ff1493,
+transparent
+);
+
+margin:28px 0;
+
+box-shadow:
+0 0 12px #ff1493,
+0 0 28px #ff4db8;
+
+}
+
+
+/* STORY */
+
+.story{
+
+font-size:10px;
+
+line-height:2;
+
+text-align:left;
+
+margin-bottom:38px;
+
+color:#ff1493;
+
+background:none;
+
+}
+
+
+/* BUTTON AREA */
+
+.buttons{
+
+display:flex;
+justify-content:center;
+gap:22px;
+flex-wrap:wrap;
+
+}
+
+
+/* BUTTON */
+
+.btn{
+
+padding:14px 24px;
+
+border:2px solid #ff1493;
+
+background:linear-gradient(
+180deg,
+rgba(25,10,45,0.55),
+rgba(10,5,25,0.55)
+);
+
+color:#d8e9ff;
+
+font-size:9px;
+
+text-decoration:none;
+
+border-radius:8px;
+
+box-shadow:
+0 0 12px #ff1493,
+inset 0 0 10px rgba(255,20,147,0.45);
+
+transition:all 0.25s ease;
+
+}
+
+
+/* BUTTON HOVER */
+
+.btn:hover{
+
+transform:translateY(-3px) scale(1.06);
+
+box-shadow:
+0 0 25px #ff1493,
+0 0 45px #ff4db8,
+0 0 35px rgba(255,20,147,0.55),
+inset 0 0 14px rgba(255,20,147,0.55);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="mission-panel">
+
+<h1>MISSION BRIEFING</h1>
+
+<div class="divider"></div>
+
+<div class="story">
+
+Your spacecraft has crash-landed on the <b>Investment Planet</b>.<br><br>
+
+The systems are damaged and the only way to return to the <b>Space Station</b> is to restore the ship's financial AI.<br><br>
+
+Complete the missions on this planet to unlock the navigation system and repair the ship.<br><br>
+
+Finish all levels to reactivate your spaceship and continue your journey through the <b>FINVERSE</b>.
+
+</div>
+
+<div class="buttons">
+
+<a href="../../explore.html" class="btn">
+BACK TO EXPLORE
+</a>
+
+<a href="Levels.html" class="btn">
+START MISSIONS
+</a>
+
+</div>
+
+</div>
+</body>
+</html>

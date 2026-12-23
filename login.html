@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+
+  <!-- Pixel fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <style>
+   /* === PAGE BACKGROUND & BODY === */
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("assets/perfect .png") no-repeat center center fixed;
+      background-size: 100% 100%;
+      font-family: 'Press Start 2P', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #d8b4ff;
+    }
+
+    /* === LOGIN CONTAINER === */
+    .login-container {
+      text-align: center;
+      margin-top: -60px;
+    }
+
+    /* === LOGIN TITLE === */
+    .login-container h1 {
+      margin-bottom: 25px;
+      font-size: 22px;
+      color: #f301b5;
+      text-shadow: 0 0 8px #b81890/*#ff10ff*/;
+    }
+
+    /* === USERNAME INPUT === */
+    .username-input {
+      display: block;
+      width: 95%;
+      margin: 15px auto;
+      padding: 12px;
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      border: 2px solid hotpink;
+      border-radius: 12px;
+      background: transparent;
+      color: #ff66cc;
+      text-align: left;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .username-input:focus {
+      outline: none;
+      border-color: #ff66cc;
+      box-shadow: 0 0 15px #ff66cc;
+    }
+
+    /* === PASSWORD INPUT (inside wrapper with eye) === */
+    .password-wrapper {
+      position: relative;
+      width: 325px;
+      margin: 15px auto;
+    }
+
+    .password-input {
+      width: 95%;
+      padding: 12px;
+      padding-right: 10px; /* space for eye */
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      border: 2px solid hotpink;
+      border-radius: 12px;
+      background: transparent;
+      color: #ff66cc;
+      text-align: left;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .password-input:focus {
+      outline: none;
+      border-color: #ff66cc;
+      box-shadow: 0 0 15px #ff66cc;
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: hotpink;
+      text-shadow: 0 0 8px #ff10ff;
+    }
+
+    /* === TOGGLE + FORGOT PASSWORD ROW === */
+    .toggle-forgot-row {
+      display: flex;              
+      justify-content: space-between; 
+      align-items: center;        
+      width: 325px;               
+      margin: 10px auto;          
+    }
+
+    /* === TOGGLE SWITCH (User/Admin) === */
+.switch {
+  display: inline-block;     
+  width: 114px;              
+  height: 40px;              
+  font-family: 'VT323', monospace;
+  margin: 0;                 
+  position: relative; /* needed for slider positioning */
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: transparent;
+  transition: .4s;
+  border-radius: 200px;
+  border-color: #ff66cc;
+  box-shadow: 0 0 15px #fc5bc6; /* bright neon purple border/glow */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: hotpink; /* text color stays different */
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.slider:before { 
+  position: absolute; 
+  content: ""; 
+  height: 31px; 
+  width: 30px; 
+  left: 7px; 
+  bottom: 4px; 
+  background-color: #ff66cc; /* knob stays transparent */
+  box-shadow: 0 0 08px #ff66cc;
+  /*border: 2px solid #ff00ff;*/      /* same neon purple as toggle border */
+  transition: .4s; 
+  border-radius: 60%; 
+}
+
+input:checked + .slider {
+  background-color: transparent;
+  color: #ff66cc; /* text color changes when checked */
+}
+
+input:checked + .slider:before {
+  transform: translateX(70px);
+}
+
+    /* === FORGOT PASSWORD LINK === */
+    .forgot-password {
+      margin: 0;
+      text-align: right;
+      font-size: 20px;
+      font-family: 'VT323', monospace;
+    }
+
+    .forgot-password a {
+      color: #ff66cc;
+      text-decoration: none;
+      text-shadow: 0 0 6px #ff66cc;
+    }
+
+    .forgot-password a:hover {
+      color: #d8b4ff;
+      text-shadow: 0 0 6px #d8b4ff;
+    }
+
+    /* === ENTER BUTTON === */
+    .launch-btn {
+      display: block;
+      width: 320px; /* same width as inputs */
+      margin: 20px auto;
+      font-family: 'Press Start 2P', cursive;
+      background-color: transparent;
+      color: #f301b5; /*Enter button color*/
+      border: 4px solid #f301b5;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow:
+        6px 6px 0px #b81890,
+        0 0 20px #ff10ff,
+        0 0 40px #ff10ff;
+      transition: transform 0.1s, background 0.3s;
+    }
+
+    .launch-btn:hover {
+      background-color: transparent;
+      box-shadow:
+        0 0 20px #f908f9,
+        0 0 40px #ff10ff,
+        0 0 60px #bf0290;
+    }
+
+    .launch-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0px #b3007d;
+    }
+
+    /* === SIGNUP LINK === */
+    .login-container p {
+      margin-top: 15px;
+      font-size: 14px;
+      font-family: 'VT323', monospace;
+      color: #d8b4ff;
+    }
+
+    .login-container p a {
+      color: #ff66cc;
+      text-decoration: none;
+      text-shadow: 0 0 6px #ff66cc;
+    }
+
+    .login-container p a:hover {
+      color: #d8b4ff;
+      text-shadow: 0 0 6px #d8b4ff;
+    }
+    /* === ERROR MESSAGE (only addition, no design change) === */
+    #errorMsg {
+      color: #ff66cc;
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      margin-top: 10px;
+      display: none;
+      text-shadow: 0 0 6px #ff66cc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <h1 id="login-title">Finverse Login</h1>
+
+    <form id="loginForm">
+
+      <input type="text" id="username" placeholder="Username" required class="username-input">
+
+      <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Password" required class="password-input">
+        <span class="toggle-eye" onclick="togglePassword()">👁</span>
+      </div>
+
+      <div class="toggle-forgot-row">
+        <label class="switch">
+          <input type="checkbox" id="loginToggle" onchange="toggleLogin()">
+          <span class="slider" id="toggleText">User</span>
+        </label>
+
+      <div class="forgot-password">
+          <a href="forgot.html">Forgot Password?</a>
+        </div></div>
+
+      <button type="submit" class="launch-btn">ENTER</button>
+
+      <!-- ✅ ERROR MESSAGE -->
+      <p id="errorMsg">⚠️ Incorrect username or password</p>
+
+    </form>
+  </div>
+
+  <script>
+  /* 🔐 ADMIN (ONLY ONE ACCOUNT) */
+  const ADMIN_USERNAME = "Finverse";
+  const ADMIN_PASSWORD = "Alpha";
+
+  /* 👤 USER STORAGE (ALWAYS RESET TO YOUR LIST) */
+  const defaultUsers = [
+    { username: "Rudrakshi", password: "Investment" },
+    { username: "Khushi", password: "Personal Finance" },
+    { username: "Suhani", password: "Taxation" },
+    { username: "Honey", password: "Fintech" },
+    { username: "Naman", password: "Cibil Score" }
+  ];
+
+  // 🔥 Always overwrite (fixes your issue)
+  localStorage.setItem("users", JSON.stringify(defaultUsers));
+
+  /* 🔁 TOGGLE FUNCTION */
+  function toggleLogin() {
+    const title = document.getElementById('login-title');
+    const toggle = document.getElementById('loginToggle');
+    const text = document.getElementById('toggleText');
+
+    if (toggle.checked) {
+      title.textContent = "Admin Login";
+      text.textContent = "Admin";
+    } else {
+      title.textContent = "Finverse Login";
+      text.textContent = "User";
+    }
+  }
+
+  /* 👁 PASSWORD TOGGLE */
+  function togglePassword() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+  }
+
+  /* 🚀 LOGIN LOGIC */
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const isAdmin = document.getElementById("loginToggle").checked;
+    const errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.style.display = "none";
+
+    if (isAdmin) {
+      /* 🔐 ADMIN LOGIN */
+      if (
+        username.toLowerCase() === ADMIN_USERNAME.toLowerCase() &&
+        password === ADMIN_PASSWORD
+      ) {
+        localStorage.setItem("isAdmin", "true");
+        window.location.href = "admin.html";
+      } else {
+        errorMsg.textContent = "Incorrect admin username or password";
+        errorMsg.style.display = "block";
+      }
+
+    } else {
+      /* 👤 USER LOGIN */
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+
+      const validUser = users.find(
+        user =>
+          user.username.toLowerCase() === username.toLowerCase() &&
+          user.password === password
+      );
+
+      if (validUser) {
+        localStorage.setItem("currentUser", username);
+        window.location.href = "Welcome2.html";
+      } else {
+        errorMsg.textContent = "Incorrect username or password";
+        errorMsg.style.display = "block";
+      }
+    }
+  });
+
+  /* 💡 HIDE ERROR WHEN TYPING */
+  document.getElementById("username").addEventListener("input", () => {
+    document.getElementById("errorMsg").style.display = "none";
+  });
+
+  document.getElementById("password").addEventListener("input", () => {
+    document.getElementById("errorMsg").style.display = "none";
+  });
+</script>
+
+</body>
+</html>

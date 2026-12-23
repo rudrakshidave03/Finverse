@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FINVERSE - Levels</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+  height: 100vh;
+  background: url("../../assets/Levels/Dark pink.png") no-repeat center center fixed;
+  background-size: 100% 100%;
+  background-color: #0a0015;
+
+  color: #ff1493; /* dark neon pink */
+  font-family: 'Orbitron', sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* Title with pulsing glow */
+h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 46px;
+  color: transparent;
+  margin: 170px 0 10px 0;
+
+  -webkit-text-stroke: 2px #ff1493;
+  text-shadow: 0 0 12px #6633cc, 0 0 24px #001f3f;
+
+  animation: pulseGlow 3s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from { text-shadow: 0 0 12px #6633cc, 0 0 24px #001f3f; }
+  to { text-shadow: 0 0 20px #ff1493, 0 0 40px #6633cc; }
+}
+
+/* Subtitle with same color scheme as title */
+.subtitle {
+  font-size: 18px;
+  color: transparent;
+  margin-bottom: 20px;
+  -webkit-text-stroke: 1px #ff1493;
+  text-shadow: 0 0 8px #6633cc, 0 0 16px #001f3f;
+  letter-spacing: 2px;
+  animation: shimmer 6s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { text-shadow: 0 0 8px #6633cc, 0 0 16px #001f3f; }
+  50% { text-shadow: 0 0 12px #ff1493, 0 0 24px #6633cc; }
+  100% { text-shadow: 0 0 8px #6633cc, 0 0 16px #001f3f; }
+}
+
+/* Divider line like a neon beam */
+.divider {
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #ff1493, transparent);
+  margin: 20px 0 40px 0;
+  box-shadow: 0 0 10px #001f3f;
+}
+
+/* Levels row */
+.levels-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  width: 90%;
+  max-width: 1200px;
+}
+
+/* Transparent neon outline buttons with rounded edges */
+.level-btn {
+  flex: 1;
+  font-family: 'Press Start 2P', cursive;
+  background: transparent; /* fully transparent */
+  color: #ff1493;
+
+  border: 3px solid;
+  border-radius: 19px; /* more rounded edges */
+  padding: 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  position: relative;
+}
+
+.level-btn:hover {
+  transform: translateY(-5px) scale(1.08);
+  box-shadow:
+    0 0 15px #ff1493,
+    0 0 30px #6633cc,
+    0 0 45px #001f3f;
+}
+
+.level-btn:active {
+  transform: scale(0.95);
+  box-shadow:
+    0 0 8px #001f3f,
+    0 0 15px #6633cc,
+    0 0 20px #ff1493;
+}
+</style>
+</head>
+<body>
+
+<h1>Start Your Missions</h1>
+<div class="subtitle">Embark on each level to restore your ship’s AI and continue your journey through the finverse</div>
+<div class="divider"></div>
+
+<div class="levels-container">
+  <a href="Foundation.html" class="level-btn">Foundation</a>
+  <a href="Growth.html" class="level-btn">Growth</a>
+  <a href="Dominance.html" class="level-btn">Dominance</a>
+  <a href="Legacy.html" class="level-btn">Legacy</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINVERSE - About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Dots&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("assets/perfect .png") no-repeat center center fixed;
+      background-size: 100% 100%;
+      font-family: 'Press Start 2P', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #d8b4ff;
+    }
+
+    .signup-container {
+      text-align: center;
+      margin-top: -85px;
+    }
+
+    .signup-container h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 40px;
+      color: transparent;
+      -webkit-text-stroke: 2px #f301b5;
+      text-shadow:
+        0 0 15px #f301b5,
+        0 0 35px #d901b2,
+        0 0 70px #ae0281;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .row {
+      display: flex;
+      gap: 70px;
+      justify-content: center;
+    }
+
+    .mission-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 220px;
+    }
+
+    .planet {
+      width: 200px;
+      animation: float 3s ease-in-out infinite;
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+    }
+
+    .purple:hover { filter: drop-shadow(0 0 25px purple) brightness(1.3); transform: scale(1.05); }
+    .pink:hover { filter: drop-shadow(0 0 25px #ff1493) brightness(1.3); transform: scale(1.05); }
+    .lightpink:hover { filter: drop-shadow(0 0 25px #ff69b4) brightness(1.3); transform: scale(1.05); }
+    .lightblue:hover { filter: drop-shadow(0 0 25px #00ffff) brightness(1.3); transform: scale(1.05); }
+    .green:hover { filter: drop-shadow(0 0 25px #00ff00) brightness(1.3); transform: scale(1.05); }
+
+    .description {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      font-family: 'Zen Dots', sans-serif;
+    }
+
+    .neon-purple {
+      color: #bc13fe;
+      text-shadow: 0 0 5px #bc13fe, 0 0 10px #bc13fe, 0 0 20px #bc13fe;
+    }
+
+    .neon-pink {
+      color: #ff1493;
+      text-shadow: 0 0 5px #ff1493, 0 0 10px #ff1493, 0 0 20px #ff1493;
+    }
+
+    .neon-blue {
+      color: #ff00ff;
+      text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+    }
+
+    .neon-magenta {
+      color: #00ffff;
+      text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 20px #00ffff;
+    }
+
+    .neon-green {
+     color: #50C878; /* Emerald Green */
+     text-shadow: 0 0 5px #50C878, 0 0 10px #50C878, 0 0 20px #50C878;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h1>Explore Missions</h1>
+    <br><br><br>
+
+    <div class="rows">
+      <!-- Top row -->
+      <div class="row">
+        <div class="mission-box">
+          <a href="missions/Personal Finance/Loading.html"><img src="assets/SpaceShip/Neon_purple.png" alt="Spaceship 1" class="planet purple"></a>
+          <div class="description neon-purple">Personal finance</div>
+        </div>
+        <div class="mission-box">
+          <a href="missions/Investment/Loading.html"><img src="assets/SpaceShip/Neon_Pink.png" alt="Spaceship 2" class="planet pink"></a>
+          <div class="description neon-pink">Investment</div>
+        </div>
+        <div class="mission-box">
+          <a href="missions/Taxation/Loading.html"><img src="assets/SpaceShip/Pink.png" alt="Spaceship 3" class="planet lightpink"></a>
+          <div class="description neon-blue">Taxation</div>
+        </div>
+      </div>
+
+      <!-- Bottom row -->
+      <div class="row">
+        <div class="mission-box">
+          <a href="missions/Fintech/Loading.html"><img src="assets/SpaceShip/LightBlue.png" alt="Spaceship 4" class="planet lightblue"></a>
+          <div class="description neon-magenta">Fintech.</div>
+        </div>
+        <div class="mission-box">
+          <a href="missions/Cibil Score/Loading.html"><img src="assets/SpaceShip/Green.png" alt="Spaceship 5" class="planet green"></a>
+          <div class="description neon-green">Cibil Score</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

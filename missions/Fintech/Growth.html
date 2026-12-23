@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINVERSE MCQs</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url("../../assets/Fintech.png") no-repeat center center fixed;
+      background-size: 110% 110%;
+      background-color: #0a0015;
+      color: #e0e0e0;
+      font-family: 'Orbitron', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(20, 0, 25, 0.12), rgba(6, 0, 12, 0.38)),
+        linear-gradient(to bottom, rgba(8, 0, 14, 0.15), rgba(8, 0, 14, 0.35));
+      z-index: 0;
+    }
+
+    /* =========================
+       HUD
+    ========================= */
+    .hud {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    .hud-item {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      color: #00f7ff;
+      text-shadow:
+        0 0 8px #00f7ff,
+        0 0 16px #00c8ff,
+        0 0 28px #0099ff;
+      letter-spacing: 1px;
+      background: transparent;
+      border: 1px solid rgba(0, 247, 255, 0.25);
+      padding: 12px 14px;
+      border-radius: 14px;
+      backdrop-filter: blur(3px);
+      width: fit-content;
+    }
+
+    /* =========================
+       MAIN QUIZ AREA
+    ========================= */
+    .quiz-wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      gap: 25px;
+      margin-top: -63px; /* negative margin pulls everything upward */
+
+    }
+
+
+    #container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* =========================
+       MISSION PROMPT
+    ========================= */
+    .question-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #00f7ff;
+      text-shadow: 0 0 10px #00f7ff;
+      text-align: center;
+      padding: 14px 26px;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 247, 255, 0.25);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 20px rgba(0, 247, 255, 0.08);
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* =========================
+       QUESTION
+    ========================= */
+    .question {
+      width: 100%;
+      max-width: 950px;
+      text-align: center;
+      font-size: 28px;
+      line-height: 1.8;
+      color: #00c8ff;
+      -webkit-text-stroke: 0.7px #00f7ff;
+      letter-spacing: 0.5px;
+      padding: 10px 20px;
+      animation: fadeIn 0.45s ease;
+    }
+
+    /* =========================
+       OPTIONS
+    ========================= */
+    .options {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 900px;
+      justify-content: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .options li {
+      min-height: 88px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 28px;
+      border-radius: 20px;
+      border: 3px solid rgba(0, 247, 255, 0.25);
+      background: rgba(255, 255, 255, 0.025);
+      color: #f7fdff;
+      font-size: 15px;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.02);
+    }
+
+    .options li:hover {
+      transform: translateY(-3px) scale(1.02);
+      border-color: rgba(0, 247, 255, 0.55);
+      box-shadow:
+        0 0 12px #00f7ff,
+        0 0 24px rgba(0, 200, 255, 0.45);
+      background: rgba(0, 247, 255, 0.06);
+    }
+
+    .options li:active {
+      transform: scale(0.98);
+    }
+
+    .options li.correct {
+      border-color: #00ffcc;
+      color: #eafffb;
+      box-shadow:
+        0 0 10px #00ffcc,
+        0 0 20px rgba(0, 255, 204, 0.4);
+      background: rgba(0, 255, 204, 0.08);
+    }
+
+    .options li.wrong {
+      border-color: #710202;
+      color: #e0f7ff;
+      box-shadow:
+        0 0 10px #710909,
+        0 0 20px rgba(226, 49, 49, 0.4);
+      background: rgba(0, 200, 255, 0.08);
+    }
+
+    /* =========================
+       EXPLANATION
+    ========================= */
+    .explanation {
+      width: 100%;
+      max-width: 900px;
+      padding: 20px 24px;
+      border-radius: 18px;
+      border: 2px solid rgba(0, 247, 255, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+      color: #f5faff;
+      font-size: 14px;
+      line-height: 1.9;
+      display: none;
+      text-align: center;
+      box-shadow: 0 0 14px rgba(0, 247, 255, 0.08);
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    /* =========================
+       NEXT BUTTON
+    ========================= */
+    #nextBtn {
+      margin-top: 8px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      padding: 16px 28px;
+      border-radius: 18px;
+      border: 2px solid rgba(0, 247, 255, 0.35);
+      background: rgba(255, 255, 255, 0.03);
+      color: #00f7ff;
+      text-shadow: 0 0 10px #00f7ff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    #nextBtn:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: #00f7ff;
+      box-shadow:
+        0 0 12px #00f7ff,
+        0 0 25px rgba(0, 200, 255, 0.45);
+      background: rgba(0, 247, 255, 0.05);
+    }
+
+    #nextBtn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================
+       FINAL SCREEN
+    ========================= */
+    .final-screen {
+      text-align: center;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: center;
+    }
+
+        .final-screen h2 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 24px;
+      color: transparent;
+      -webkit-text-stroke: 1px #00f7ff;
+      text-shadow:
+        0 0 12px #00f7ff,
+        0 0 22px #00c8ff;
+      line-height: 1.8;
+    }
+
+    .final-screen p {
+      font-size: 20px;
+      color: #f4fdff;
+      text-shadow: 0 0 10px rgba(0, 247, 255, 0.35);
+      line-height: 1.8;
+      padding: 18px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 247, 255, 0.2);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(4px);
+    }
+
+    /* =========================
+       STARS
+    ========================= */
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #fff;
+      animation: twinkle 3s infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* =========================
+       PARTICLES
+    ========================= */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #00f7ff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #00f7ff;
+      animation: drift 12s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0) translateX(0); opacity: 0.7; }
+      to { transform: translateY(-100vh) translateX(50vw); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+    @media (max-width: 900px) {
+      .question {
+        font-size: 22px;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        background-size: cover;
+      }
+
+      .hud {
+        top: 18px;
+        left: 18px;
+        gap: 10px;
+      }
+
+      .hud-item {
+        font-size: 9px;
+        padding: 10px 12px;
+      }
+
+      .quiz-wrapper {
+        padding: 20px 15px;
+        gap: 20px;
+      }
+
+      .question-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+        padding: 12px 18px;
+      }
+
+      .question {
+        font-size: 16px;
+        line-height: 1.9;
+        padding: 0 10px;
+      }
+
+      .options li {
+        min-height: 78px;
+        font-size: 13px;
+        padding: 14px 18px;
+      }
+
+      .explanation {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      #nextBtn {
+        width: 100%;
+        font-size: 10px;
+      }
+
+      .final-screen h2 {
+        font-size: 16px;
+      }
+
+      .final-screen p {
+        font-size: 16px;
+      }
+    }
+</style>
+</head>
+<body>
+
+  <!-- UPPER LEFT HUD -->
+  <div class="hud">
+    <div id="scoreboard" class="hud-item">Score: 0</div>
+    <div id="progress" class="hud-item">Question 1 of 25</div>
+    <div id="timer" class="hud-item">⏳ 35s</div>
+  </div>
+
+  <!-- MAIN QUIZ -->
+  <div class="quiz-wrapper">
+    <div id="container"></div>
+    <button id="nextBtn" style="display:none;">Next Mission</button>
+  </div>
+
+  <!-- STARS -->
+  <div class="star" style="top:10%; left:20%;"></div>
+  <div class="star" style="top:30%; left:70%;"></div>
+  <div class="star" style="top:50%; left:40%;"></div>
+  <div class="star" style="top:80%; left:60%;"></div>
+  <div class="star" style="top:25%; left:90%;"></div>
+  <div class="star" style="top:70%; left:10%;"></div>
+
+  <!-- PARTICLES -->
+  <div class="particle" style="top:90%; left:15%; animation-duration: 10s;"></div>
+  <div class="particle" style="top:95%; left:50%; animation-duration: 14s;"></div>
+  <div class="particle" style="top:85%; left:75%; animation-duration: 12s;"></div>
+  <div class="particle" style="top:75%; left:35%; animation-duration: 8s;"></div>
+  <div class="particle" style="top:65%; left:45%; animation-duration: 15s;"></div>
+  <div class="particle" style="top:15%; left:15%; animation-duration: 20s;"></div>
+  <div class="particle" style="top:95%; left:95%; animation-duration: 10s;"></div>
+
+  <script>
+    // Load all questions from localStorage
+    let allQuestions = JSON.parse(localStorage.getItem("finverseQuestions")) || [];
+
+    // ✅ Case-insensitive + trimmed filter for Fintech → Foundation
+    let questions = allQuestions.filter(
+      q => q.mission && q.level &&
+           q.mission.toLowerCase().trim() === "fintech" &&
+           q.level.toLowerCase().trim() === "growth"
+    );
+
+    let currentIndex = 0;
+    let score = 0;
+    let timerInterval;
+    let timeLimit = 35;
+    let timeLeft;
+
+    const container = document.getElementById("container");
+    const nextBtn = document.getElementById("nextBtn");
+    const scoreboard = document.getElementById("scoreboard");
+    const progress = document.getElementById("progress");
+    const timerDisplay = document.getElementById("timer");
+
+    function startTimer(q, options, explanation) {
+      timeLeft = timeLimit;
+      timerDisplay.innerText = `⏳ ${timeLeft}s`;
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = `⏳ ${timeLeft}s`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+
+          options.forEach((o, i) => {
+            if (i === q.answer) o.classList.add("correct");
+            o.style.pointerEvents = "none";
+          });
+
+          explanation.classList.add("show");
+          nextBtn.style.display = "inline-block";
+        }
+      }, 1000);
+    }
+
+    function renderQuestion(index) {
+      clearInterval(timerInterval);
+      container.innerHTML = "";
+
+      if (index >= questions.length) {
+        container.innerHTML = `
+          <div class="final-screen">
+            <p>Your final score: ${score}/${questions.length}</p>
+          </div>
+        `;
+        nextBtn.style.display = "none";
+        timerDisplay.style.display = "none";
+        progress.innerText = "Completed";
+        return;
+      }
+
+      const q = questions[index];
+
+      container.innerHTML = `
+        <div class="question">${q.question}</div>
+        <ul class="options">
+          ${q.options.map((opt, i) => `
+            <li data-index="${i}">${opt}</li>
+          `).join("")}
+        </ul>
+        <div class="explanation">${q.explanation || "No explanation available."}</div>
+      `;
+
+      const options = container.querySelectorAll("li");
+      const explanation = container.querySelector(".explanation");
+
+      options.forEach(opt => {
+        opt.addEventListener("click", () => {
+          clearInterval(timerInterval);
+          const selected = parseInt(opt.dataset.index);
+
+          options.forEach((o, i) => {
+            if (i === q.answer) o.classList.add("correct");
+            else if (i === selected) o.classList.add("wrong");
+            o.style.pointerEvents = "none";
+          });
+
+          if (selected === q.answer) {
+            let points = 1;
+            if (timeLeft > 25) points += 2;
+            else if (timeLeft > 12) points += 1;
+            score += points;
+          }
+
+          scoreboard.innerText = `Score: ${score}`;
+          explanation.classList.add("show");
+          nextBtn.style.display = "inline-block";
+        });
+      });
+
+      progress.innerText = `Question ${index + 1} of ${questions.length}`;
+      timerDisplay.style.display = "block";
+      startTimer(q, options, explanation);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      nextBtn.style.display = "none";
+      renderQuestion(currentIndex);
+    });
+
+    renderQuestion(currentIndex);
+</script>
+
+</body>
+</html>

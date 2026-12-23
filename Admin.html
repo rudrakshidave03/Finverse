@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finverse Admin Control</title>
+
+  <!-- KEEP YOUR SAME FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- KEEP YOUR SAME CSS -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+<header class="admin-header">
+  <a class="back-btn" href="Welcome.html">Back to Home</a>
+  <h1>FINVERSE ADMIN COMMAND</h1>
+  <p>Manage all quiz questions by mission and level</p>
+</header>
+
+<main class="admin-layout">
+
+  <!-- FILTER PANEL -->
+  <section class="panel filters-panel">
+    <h2>Mission Filters</h2>
+
+    <!-- ✅ FIXED MISSIONS -->
+    <div class="field">
+      <label for="missionFilter">Mission</label>
+      <select id="missionFilter">
+        <option value="">All Missions</option>
+        <option>Personal Finance</option>
+        <option>Investment</option>
+        <option>Taxation</option>
+        <option>Fintech</option>
+        <option>Cibil Score</option>
+      </select>
+    </div>
+
+    <!-- ✅ FIXED LEVELS -->
+    <div class="field">
+      <label for="levelFilter">Level</label>
+      <select id="levelFilter">
+        <option value="">All Levels</option>
+        <option>Foundation</option>
+        <option>Growth</option>
+        <option>Dominance</option>
+        <option>Legacy</option>
+      </select>
+    </div>
+
+    <div class="action-col">
+      <button id="refreshBtn" class="btn-primary">Refresh Questions</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><span>Total</span><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><span>Missions</span><strong id="statMissions">0</strong></div>
+      <div class="stat-card"><span>Levels</span><strong id="statLevels">0</strong></div>
+    </div>
+  </section>
+
+  <!-- FORM PANEL -->
+  <section class="panel form-panel">
+    <h2 id="formTitle">Add New Question</h2>
+
+    <form id="quizForm">
+      <input type="hidden" id="quizId">
+
+      <div class="field-row">
+
+        <!-- ✅ MISSION DROPDOWN -->
+        <div class="field">
+          <label for="missionInput">Mission</label>
+          <select id="missionInput" required>
+            <option value="">Select Mission</option>
+            <option>Personal Finance</option>
+            <option>Investment</option>
+            <option>Taxation</option>
+            <option>Fintech</option>
+            <option>Cibil Score</option>
+          </select>
+        </div>
+
+        <!-- ✅ LEVEL DROPDOWN -->
+        <div class="field">
+          <label for="levelInput">Level</label>
+          <select id="levelInput" required>
+            <option value="">Select Level</option>
+            <option>Foundation</option>
+            <option>Growth</option>
+            <option>Dominance</option>
+            <option>Legacy</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label for="questionInput">Question</label>
+        <textarea id="questionInput" rows="3" required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Options</label>
+        <div class="options-grid">
+          <input class="option-input" placeholder="Option 1" required>
+          <input class="option-input" placeholder="Option 2" required>
+          <input class="option-input" placeholder="Option 3">
+          <input class="option-input" placeholder="Option 4">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="answerIndexInput">Correct Option Index (0-based)</label>
+          <input id="answerIndexInput" type="number" min="0" value="0" required>
+        </div>
+        <div class="field">
+          <label for="pointsInput">Points</label>
+          <input id="pointsInput" type="number" min="1" value="10">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="explanationInput">Explanation</label>
+        <textarea id="explanationInput" rows="2"></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="submit" class="btn-primary" id="saveBtn">Save Question</button>
+        <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- LIST PANEL -->
+  <section class="panel list-panel">
+    <div class="list-header">
+      <h2>Questions</h2>
+      <span id="questionCount">0 items</span>
+    </div>
+    <div id="quizList" class="quiz-list"></div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

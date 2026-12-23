@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINVERSE - Loading</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      height: 100vh;
+      background: url("../../assets/Loading/Purple_Loading.png") no-repeat center center fixed;
+      background-size: 100% 100%;
+      background-color: #0a0015;
+      color: #cc99ff; /* light neon purple */
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding-top: 120px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 40px;
+      color: transparent;
+      -webkit-text-stroke: 2px #cc99ff;
+      text-shadow:
+        0 0 15px #cc99ff,
+        0 0 35px #b266ff,
+        0 0 70px #9933ff;
+      margin-bottom: 40px;
+    }
+
+    .loading-box {
+      width: 300px;
+      height: 60px;
+      border: 4px solid #cc99ff;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 18px;
+      box-shadow:
+        0 0 20px #cc99ff,
+        0 0 40px #cc99ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Loading to Your Mission...</h1>
+  <div class="loading-box" id="loadingBox">0%</div>
+
+  <script>
+    const loadingBox = document.getElementById("loadingBox");
+    const steps = [15, 30, 50, 75, 95, 100];
+    let i = 0;
+
+    function updateLoading() {
+      if (i < steps.length) {
+        loadingBox.textContent = steps[i] + "%";
+        i++;
+        setTimeout(updateLoading, 1000); // 1 second per step
+      } else {
+        // Redirect after reaching 100%
+        window.location.href = "briefing.html";
+      }
+    }
+
+    updateLoading();
+  </script>
+</body>
+</html>
